@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Textos Judeocristianos · Clase piloto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--ink: #12100E;
+--crimson: #8B1A1A;
+--gold: #C9A057;
+--parchment: #F4EDD8;
+--sand: #E0CFA8;
+--cream: #FAF6EE;
+--muted: #7A6652;
+--mid: #5C3D1E;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--cream);
+color: var(--ink);
+font-family: 'EB Garamond', Georgia, serif;
+font-size: 17px;
+line-height: 1.65;
+overflow-x: hidden; height: auto;
+}
+
+header { background: var(--ink); position: relative; overflow: hidden; }
+.header-top-bar { height: 5px; background: var(--gold); }
+
+.header-inner {
+padding: 3rem 1.5rem 2.5rem;
+position: relative;
+z-index: 2;
+}
+
+.alef {
+position: absolute;
+right: -0.5rem; top: -1rem;
+font-size: 14rem;
+color: var(--mid);
+opacity: 0.25;
+line-height: 1;
+user-select: none;
+pointer-events: none;
+z-index: 1;
+}
+
+.eyebrow {
+font-family: 'Archivo', sans-serif;
+font-size: 0.65rem;
+font-weight: 600;
+letter-spacing: 0.18em;
+color: var(--gold);
+text-transform: uppercase;
+margin-bottom: 1rem;
+}
+
+h1 {
+font-size: clamp(2rem, 8vw, 3rem);
+font-weight: 700;
+color: var(--parchment);
+line-height: 1.1;
+}
+
+h1 em { font-style: italic; color: var(--gold); }
+
+.subtitle {
+font-family: 'Archivo', sans-serif;
+font-size: 0.8rem;
+font-weight: 300;
+color: var(--sand);
+letter-spacing: 0.04em;
+margin-top: 0.75rem;
+}
+
+.header-bottom-bar { height: 4px; background: var(--crimson); }
+
+main { max-width: 680px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* WHY SECTION */
+.why-section {
+background: var(--ink);
+margin: 0 -1.25rem;
+padding: 2.5rem 1.5rem;
+position: relative;
+}
+
+.why-section::before {
+content: '';
+position: absolute;
+left: 0; top: 0;
+width: 4px; height: 100%;
+background: var(--gold);
+}
+
+.section-label {
+font-family: 'Archivo', sans-serif;
+font-size: 0.62rem;
+font-weight: 600;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 1rem;
+}
+
+.why-section p {
+color: var(--parchment);
+font-size: 1.05rem;
+line-height: 1.75;
+margin-bottom: 1rem;
+}
+
+.why-section p:last-child { margin-bottom: 0; }
+.why-section strong { color: var(--gold); font-weight: 500; }
+.why-section em { color: var(--sand); font-style: italic; }
+
+/* SECTIONS */
+section { padding: 2.5rem 0; border-bottom: 1px solid var(--sand); }
+section:last-of-type { border-bottom: none; }
+
+h2 {
+font-family: 'Archivo', sans-serif;
+font-size: 0.65rem;
+font-weight: 600;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--crimson);
+margin-bottom: 1.5rem;
+}
+
+/* SESSIONS */
+.sessions { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.25rem; }
+
+.sessions li { display: flex; align-items: center; gap: 0.9rem; }
+
+.session-num {
+flex-shrink: 0;
+width: 1.6rem; height: 1.6rem;
+background: var(--crimson);
+color: white;
+font-family: 'Archivo', sans-serif;
+font-size: 0.7rem;
+font-weight: 600;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.session-text { font-size: 1rem; line-height: 1.45; color: var(--ink); }
+
+.focus-note {
+font-size: 0.95rem;
+color: var(--muted);
+font-style: italic;
+padding-left: 2.5rem;
+border-left: 2px solid var(--sand);
+margin-top: 0.75rem;
+}
+
+/* SCHEDULE */
+.schedule-grid { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+
+.schedule-item {
+background: var(--parchment);
+border-left: 3px solid var(--crimson);
+padding: 0.7rem 1rem;
+}
+
+.schedule-day {
+font-family: 'Archivo', sans-serif;
+font-size: 0.8rem;
+font-weight: 600;
+color: var(--ink);
+}
+
+.schedule-time {
+font-family: 'Archivo', sans-serif;
+font-size: 0.8rem;
+font-weight: 300;
+color: var(--muted);
+margin-top: 0.1rem;
+}
+
+.meet-link {
+background: var(--ink);
+color: var(--gold);
+padding: 0.9rem 1rem;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+text-decoration: none;
+font-family: 'Archivo', sans-serif;
+font-size: 0.78rem;
+font-weight: 500;
+transition: background 0.2s;
+}
+
+.meet-link:hover { background: var(--crimson); }
+
+.meet-icon { width: 1.3rem; height: 1.3rem; flex-shrink: 0; opacity: 0.8; }
+
+/* STEPS */
+.steps { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+
+.step { display: flex; gap: 1rem; align-items: flex-start; }
+
+.step-marker {
+flex-shrink: 0;
+width: 1.5rem; height: 1.5rem;
+border: 2px solid var(--crimson);
+color: var(--crimson);
+font-family: 'Archivo', sans-serif;
+font-size: 0.65rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: 0.2rem;
+}
+
+.step p { font-size: 1rem; line-height: 1.6; color: var(--ink); }
+
+.anon-note {
+background: var(--parchment);
+border-left: 3px solid var(--gold);
+padding: 0.75rem 1rem;
+font-size: 0.9rem;
+color: var(--muted);
+font-style: italic;
+margin-top: 1.25rem;
+}
+
+/* CTA */
+.cta-section {
+background: var(--crimson);
+margin: 0 -1.25rem;
+padding: 2.5rem 1.5rem;
+text-align: center;
+}
+
+.cta-section p {
+color: var(--parchment);
+font-size: 1.05rem;
+margin-bottom: 1.5rem;
+line-height: 1.7;
+}
+
+.cta-btn {
+display: inline-block;
+background: var(--gold);
+color: var(--ink);
+font-family: 'Archivo', sans-serif;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+text-decoration: none;
+padding: 0.9rem 2rem;
+transition: background 0.2s, color 0.2s;
+}
+
+.cta-btn:hover { background: var(--parchment); color: var(--crimson); }
+
+.cta-note {
+display: block;
+margin-top: 1rem;
+font-family: 'Archivo', sans-serif;
+font-size: 0.75rem;
+color: var(--sand);
+}
+
+/* FOOTER */
+footer {
+background: var(--ink);
+padding: 1.5rem;
+text-align: center;
+border-top: 4px solid var(--gold);
+}
+
+footer p {
+font-family: 'Archivo', sans-serif;
+font-size: 0.7rem;
+color: var(--muted);
+letter-spacing: 0.05em;
+line-height: 1.9;
+}
+
+footer strong { color: var(--sand); font-weight: 500; }
+footer a { color: var(--gold); text-decoration: none; }
+
+/* ANIMATION */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.header-inner > * { animation: fadeUp 0.6s ease both; }
+.header-inner .eyebrow { animation-delay: 0.05s; }
+.header-inner h1 { animation-delay: 0.15s; }
+.header-inner .subtitle { animation-delay: 0.25s; }
+
+@media (min-width: 500px) {
+.header-inner { padding: 4rem 2rem 3rem; }
+.why-section { padding: 3rem 2rem; }
+.cta-section { padding: 3rem 2rem; }
+footer { padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-top-bar"></div>
+<div class="header-inner">
+<div class="alef">א</div>
+<p class="eyebrow">Proyecto de titulación · Letras Hispánicas · UdeG</p>
+<h1>Textos<br /><em>Judeocristianos</em></h1>
+<p class="subtitle">6 sesiones · Marzo–Mayo 2026 · Sergio Fuentes</p>
+</div>
+<div class="header-bottom-bar"></div>
+</header>
+
+<main>
+
+<div class="why-section">
+<p class="section-label">¿Por qué existe esta clase?</p>
+<p>La Biblia, junto con la filosofía griega y el derecho romano, es uno de los <strong>tres pilares de la cultura occidental</strong> y uno de los sustratos más persistentes de la literatura hispánica desde la Edad Media hasta hoy.</p>
+<p>Nuestra licenciatura cuenta con unidades dedicadas a los textos griegos y a los textos latinos. Si no existe un espacio equivalente para los textos judeocristianos es porque <em>se presupone que la gente ya los conoce lo suficiente…</em></p>
+<p>Esta clase busca subsanar ese vacío con un enfoque <strong>estrictamente literario y laico</strong>: leer los textos bíblicos del mismo modo en que se estudia a Homero o a Virgilio. No se presupone ninguna postura religiosa ni se evaluará ninguna creencia.</p>
+<p>La clase es parte de una <strong>propuesta pedagógica de titulación</strong> desarrollada de manera independiente por Sergio Fuentes, estudiante de la licenciatura. No es un programa oficial del Departamento de Letras ni de la Universidad de Guadalajara.</p>
+</div>
+
+<section>
+<h2>Lo que haremos</h2>
+<ul class="sessions">
+<li><div class="session-num">1</div><div class="session-text">Introducción al estudio literario de la Biblia</div></li>
+<li><div class="session-num">2</div><div class="session-text">Narrativas fundacionales</div></li>
+<li><div class="session-num">3</div><div class="session-text">Tradición profética</div></li>
+<li><div class="session-num">4</div><div class="session-text">Libros poéticos y sapienciales</div></li>
+<li><div class="session-num">5</div><div class="session-text">Ruptura con el pensamiento hebreo</div></li>
+<li><div class="session-num">6</div><div class="session-text">Sesión de cierre</div></li>
+</ul>
+<p class="focus-note">La atención estará en los géneros, los recursos retóricos, las decisiones traductológicas y la intertextualidad. Las lecturas y notas de clase se enviarán semanalmente.</p>
+</section>
+
+<section>
+<h2>Horarios</h2>
+<div class="schedule-grid">
+<div class="schedule-item">
+<div class="schedule-day">Miércoles</div>
+<div class="schedule-time">12:00 – 13:30</div>
+</div>
+<div class="schedule-item">
+<div class="schedule-day">Miércoles</div>
+<div class="schedule-time">19:00 – 20:30</div>
+</div>
+<div class="schedule-item">
+<div class="schedule-day">Sábado</div>
+<div class="schedule-time">11:00 – 12:30</div>
+</div>
+<div class="schedule-item">
+<div class="schedule-day">Sábado</div>
+<div class="schedule-time">16:00 – 17:30</div>
+</div>
+</div>
+<a class="meet-link" href="https://meet.google.com/iiw-enwo-wmw" target="_blank" rel="noopener">
+<svg class="meet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 10l4.553-2.07A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.9L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+</svg>
+El enlace es el mismo para todos los horarios — meet.google.com/iiw-enwo-wmw
+</a>
+</section>
+
+<section>
+<h2>Cómo funciona tu participación</h2>
+<ol class="steps">
+<li class="step">
+<div class="step-marker">1</div>
+<p>Antes de la primera sesión, responde un <strong>instrumento de diagnóstico breve</strong> (5 minutos). Lo encontrarás al dar clic en el botón al final de esta página.</p>
+</li>
+<li class="step">
+<div class="step-marker">2</div>
+<p>Elige uno de los cuatro horarios y <strong>asiste a las 6 sesiones</strong> semanales usando el enlace de Google Meet.</p>
+</li>
+<li class="step">
+<div class="step-marker">3</div>
+<p>Al inicio y al final de cada sesión llenarás una <strong>bitácora breve y privada</strong> con tus impresiones. Está asociada a un identificador anónimo y ayuda a orientar los contenidos de la clase.</p>
+</li>
+<li class="step">
+<div class="step-marker">4</div>
+<p>Al terminar la última sesión, un <strong>instrumento de cierre</strong> equivalente al de diagnóstico.</p>
+</li>
+</ol>
+<p class="anon-note">Estos instrumentos miden las competencias que la clase busca desarrollar y forman parte de la evaluación de este proyecto de titulación. Todas las respuestas se tratan de forma anónima.</p>
+</section>
+
+</main>
+
+<div class="cta-section">
+<p>Para participar, empieza por el instrumento de diagnóstico.<br />Solo toma 5 minutos.</p>
+<a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfZAz1It2xhbyqZF5nIzWV_lRNcowxhNt4axsO2Wl6-V_vXhA/viewform" target="_blank" rel="noopener">
+Quiero participar
+</a>
+<span class="cta-note">¿Dudas? <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6c1f091e0b0503420a19090218091f585e5c5b2c0d00190102031f4219080b420114">[email&#160;protected]</a></span>
+</div>
+
+<footer>
+<p>
+<strong>Sergio Fuentes</strong><br />
+Licenciatura en Letras Hispánicas · Universidad de Guadalaja
